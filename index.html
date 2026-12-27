@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Heart</title>
+
+<style>
+* {
+ box-sizing:border-box;
+}
+
+body {
+ margin:0;
+ background:#030303;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow:hidden;
+}
+
+.screen {
+ min-height:100vh;
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+}
+
+.logo {
+ color:#ff234b;
+ letter-spacing:7px;
+ font-size:13px;
+ margin-bottom:35px;
+}
+
+h1 {
+ font-size:30px;
+ letter-spacing:3px;
+ margin:0 0 15px;
+}
+
+.subtitle {
+ color:#777;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:40px;
+}
+
+button {
+ background:#ed1745;
+ color:white;
+ border:0;
+ padding:19px 30px;
+ border-radius:5px;
+ font-weight:bold;
+ letter-spacing:2px;
+ box-shadow:0 0 30px #ed174588;
+ cursor:pointer;
+}
+
+.footer {
+ color:#555;
+ font-size:11px;
+ letter-spacing:4px;
+ margin-top:35px;
+}
+
+.hidden {
+ display:none!important;
+}
+
+.heart-box {
+ position:relative;
+ width:min(94vw,420px);
+ aspect-ratio:1/1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+#heart {
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+
+.little-heart {
+ fill:#ff1744;
+ filter:drop-shadow(0 0 4px #ff1744);
+ animation:flicker 2.5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+ 0%,100% { opacity:0.75; }
+ 30% { opacity:1; }
+ 60% { opacity:0.55; }
+ 80% { opacity:0.9; }
+}
+
+.center-text {
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:90%;
+ color:white;
+ font-size:clamp(17px,5vw,25px);
+ font-weight:bold;
+ letter-spacing:2px;
+ text-shadow:0 0 10px #ff1744,0 0 25px #ff1744;
+ white-space:nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="start">
+ <div class="logo">S E C R E T&nbsp; S Y S T E M</div>
+ <h1>SYSTEM READY</h1>
+ <div class="subtitle">
+ У ВАС ЕСТЬ ОДНО СЕКРЕТНОЕ СООБЩЕНИЕ
+ </div>
+ <button onclick="openHeart()">
+ ОТКРЫТЬ СООБЩЕНИЕ
+ </button>
+ <div class="footer">CLASSIFIED MESSAGE</div>
+</div>
+
+<div class="screen hidden" id="result">
+ <div class="logo">S E C R E T&nbsp; M E S S A G E</div>
+
+ <div class="heart-box">
+  <svg id="heart" viewBox="0 0 400 360"></svg>
+  <div class="center-text">Я ТЕБЯ ЛЮБЛЮ</div>
+ </div>
+
+ <div class="footer">MADE WITH LOVE ♥</div>
+</div>
+
+<script>
+function openHeart() {
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('result').classList.remove('hidden');
+ createHeart();
+}
+
+function createHeart() {
+ const svg = document.getElementById('heart');
+ svg.innerHTML = '';
+
+ const ns = 'http://www.w3.org/2000/svg';
+ const total = 35;
+
+ for(let row=0; row<=total; row++) {
+  for(let col=0; col<=total; col++) {
+
+   const x = (col/total)*2.4-1.2;
+   const y = 1.2-(row/total)*2.4;
+
+   const formula =
+    Math.pow(x*x+y*y-1,3)-x*x*y*y*y;
+
+   if(formula<=0) {
+    const heart = document.createElementNS(ns,'text');
+
+    heart.setAttribute('x',200+x*145);
+    heart.setAttribute('y',180-y*135);
+    heart.setAttribute('text-anchor','middle');
+    heart.setAttribute('dominant-baseline','middle');
+    heart.setAttribute('font-size','10');
+    heart.setAttribute('class','little-heart');
+    heart.textContent='♥';
+
+    heart.style.animationDelay =
+     (Math.random()*2.5)+'s';
+
+    svg.appendChild(heart);
+   }
+  }
+ }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Heart</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.screen{
+ width:100%;max-width:500px;min-height:100vh;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:25px;text-align:center;
+}
+.logo{color:#ff1744;font-size:13px;letter-spacing:5px;margin-bottom:25px}
+h1{font-size:30px;letter-spacing:2px;margin:0 0 15px}
+.subtitle{color:#888;font-size:13px;letter-spacing:2px;margin-bottom:45px}
+button{
+ background:#e50936;color:white;border:0;
+ padding:19px 28px;border-radius:5px;
+ font-size:14px;font-weight:bold;letter-spacing:2px;
+ box-shadow:0 0 25px #e5093655;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.hidden{display:none!important}
+.heart{
+ width:min(90vw,390px);height:min(90vw,390px);
+ position:relative;display:flex;
+ align-items:center;justify-content:center;
+ animation:appear 1.5s ease;
+}
+.heart-grid{
+ position:absolute;inset:0;
+ display:grid;grid-template-columns:repeat(10,1fr);
+ grid-template-rows:repeat(10,1fr);
+ align-items:center;justify-items:center;
+}
+.word{
+ color:#ff3157;font-size:clamp(7px,2.1vw,10px);
+ white-space:nowrap;animation:glow 2s infinite alternate;
+}
+@keyframes glow{from{opacity:.35}to{opacity:1;text-shadow:0 0 8px #ff1744}}
+@keyframes appear{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.heart-center{
+ position:absolute;font-size:35px;
+ color:#ff1744;text-shadow:0 0 25px red;
+ animation:pulse 1.2s infinite alternate;
+}
+@keyframes pulse{to{transform:scale(1.3)}}
+.footer{color:#555;font-size:10px;letter-spacing:3px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<div class="screen" id="start">
+ <div class="logo">S E C R E T&nbsp; S Y S T E M</div>
+ <h1>SYSTEM READY</h1>
+ <div class="subtitle">У ВАС ЕСТЬ ОДНО СЕКРЕТНОЕ СООБЩЕНИЕ</div>
+ <button onclick="openHeart()">ОТКРЫТЬ СООБЩЕНИЕ</button>
+ <div class="footer">CLASSIFIED MESSAGE</div>
+</div>
+
+<div class="screen hidden" id="result">
+ <div class="logo">S E C R E T&nbsp; M E S S A G E</div>
+ <div class="heart">
+  <div class="heart-grid" id="grid"></div>
+  <div class="heart-center">♥</div>
+ </div>
+ <div class="footer">MADE WITH LOVE</div>
+</div>
+
+<script>
+function openHeart(){
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('result').classList.remove('hidden');
+ createHeart();
+}
+function createHeart(){
+ const grid=document.getElementById('grid');
+ const words=[
+ 'Я ТЕБЯ ЛЮБЛЮ','I LOVE YOU','JE T’AIME',
+ 'TE AMO','ICH LIEBE DICH','TI AMO',
+ '愛してる','사랑해','Я ТЕБЯ ЛЮБЛЮ',
+ 'EU TE AMO','LOVE YOU','♡'
+ ];
+ for(let y=0;y<10;y++){
+  for(let x=0;x<10;x++){
+   let nx=(x-4.5)/4.5;
+   let ny=(y-4.5)/4.5;
+   let inside=Math.pow(nx*nx+ny*ny-0.65,3)
+     -nx*nx*Math.pow(ny,3);
+   if(inside<=0.015){
+    let span=document.createElement('span');
+    span.className='word';
+    span.textContent=words[Math.floor(Math.random()*words.length)];
+    grid.appendChild(span);
+   }
+  }
+ }
+}
+</script>
+</body>
+</html>
